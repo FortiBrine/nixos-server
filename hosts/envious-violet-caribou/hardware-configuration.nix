@@ -16,6 +16,8 @@
   boot.kernelModules = [];
   boot.extraModulePackages = [];
 
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }
 
