@@ -26,6 +26,21 @@
     ];
   };
 
+  networking.firewall = {
+    allowedTCPPorts = [
+      80
+      443
+      7881
+    ];
+
+    allowedUDPPortRanges = [
+      {
+        from = 50100;
+        to = 50200;
+      }
+    ];
+  };
+
   systemd.services.systemd-networkd = {
     wants = [ "agenix-install-secrets.service" ];
     after = [ "agenix-install-secrets.service" ];
