@@ -3,7 +3,6 @@
     ../../users/fortibrine.nix
     ../../profiles/dhcp.nix
     ../../profiles/podman.nix
-    ../../profiles/cockpit.nix
     ../../apps/vaultwarden.nix
     ../../common/bundle.nix
   ];
