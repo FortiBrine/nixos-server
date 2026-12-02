@@ -10,7 +10,7 @@
     owner = "vaultwarden";
     mode = "0400";
   };
-s
+
   virtualisation.podman.enable = true;
   virtualisation.oci-containers.backend = "podman";
   virtualisation.oci-containers.containers = {
