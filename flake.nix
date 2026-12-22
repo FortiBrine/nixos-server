@@ -19,6 +19,7 @@
           ./hosts/oracle-server1/hardware-configuration.nix
           ./hosts/oracle-server1/configuration.nix
           agenix.nixosModules.default
+          disko.nixosModules.disko
         ];
       };
 

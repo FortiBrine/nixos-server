@@ -8,8 +8,6 @@
   networking.useDHCP = false;
   networking.useNetworkd = true;
 
-  systemd.network.enable = true;
-
   systemd.network.networks."10-ens3" = {
     matchConfig.Name = "ens3";
 

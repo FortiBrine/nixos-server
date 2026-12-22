@@ -1,5 +1,6 @@
 { lib, ... }: {
   imports = [
+    ./disko.nix
     ../../users/fortibrine.nix
     ../../profiles/dhcp.nix
     ../../profiles/podman.nix
@@ -8,7 +9,6 @@
   ];
 
   boot.growPartition = true;
-  boot.loader.grub.device = "/dev/sda";
   boot.loader.timeout = 0;
 
   boot.kernelParams = [ "console=tty1" "console=ttyS0,115200n8" ];
