@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    netbird-nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -11,7 +12,7 @@
     agenix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, agenix, disko, ... }@inputs: {
+  outputs = { self, nixpkgs, netbird-nixpkgs, agenix, disko, ... }@inputs: {
     nixosConfigurations = {
       oracle-server1 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -47,6 +48,7 @@
           ./hosts/envious-violet-caribou/configuration.nix
           agenix.nixosModules.default
           disko.nixosModules.disko
+          { services.netbird.package = netbird-nixpkgs.legacyPackages.x86_64-linux.netbird; }
         ];
       };
     };
