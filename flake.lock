@@ -40,6 +40,22 @@
         "type": "github"
       }
     },
+    "netbird-nixpkgs": {
+      "locked": {
+        "lastModified": 1797900593,
+        "narHash": "sha256-zx4WGJxkiRZkkEZcsoNZHa5IxLHNc1c8K36yIhaH0ZI=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "41313869bff02ea15daf55894dbfa311bb6af095",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -60,6 +76,7 @@
       "inputs": {
         "agenix": "agenix",
         "disko": "disko",
+        "netbird-nixpkgs": "netbird-nixpkgs",
         "nixpkgs": "nixpkgs"
       }
     }
