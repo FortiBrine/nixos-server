@@ -23,6 +23,14 @@
         ];
       };
 
+      oracle-ampere = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        modules = [
+          ./hosts/oracle-ampere/configuration.nix
+          agenix.nixosModules.default
+        ];
+      };
+
       mexican-pearl18408 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
