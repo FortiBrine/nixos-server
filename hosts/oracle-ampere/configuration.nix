@@ -1,6 +1,7 @@
 { lib, modulesPath, ... }: {
   imports = [
     (modulesPath + "/virtualisation/oci-image.nix")
+    ./wireguard.nix
     ../../users/fortibrine.nix
     ../../profiles/dhcp.nix
     ../../profiles/netbird.nix
