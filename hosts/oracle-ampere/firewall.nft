@@ -7,6 +7,7 @@ table inet guard {
         iif lo accept
 
         iifname "wt0" tcp dport 2222 accept
+        iifname "enp0s6" meta nfproto ipv6 udp sport 547 udp dport 546 accept
         ip protocol icmp icmp type {
             echo-request,
             echo-reply,
