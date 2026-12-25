@@ -16,6 +16,18 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINlpKA+eqQSDOE83Dbn0xzPaw4+0sDrbD7oWuvjMF/nb"
   ];
   networking.hostName = "oracle-ampere";
+  systemd.network.networks."40-enp0s6" = {
+    matchConfig.Name = "enp0s6";
+    linkConfig.MTUBytes = 9000;
+    DHCP = "yes";
+    dhcpV6Config.WithoutRA = "solicit";
+    networkConfig = {
+      # Keep learning the IPv6 default route while forwarding.
+      IPv6AcceptRA = true;
+      IPv6PrivacyExtensions = "kernel";
+    };
+  };
+
   networking.firewall.enable = lib.mkForce false;
   networking.nftables = {
     enable = true;

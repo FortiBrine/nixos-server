@@ -57,9 +57,5 @@
     "net.ipv6.conf.all.forwarding" = 1;
   };
 
-  systemd.network.networks = {
-    "40-wg0".linkConfig.RequiredForOnline = false;
-    # Keep learning the uplink's IPv6 default route while forwarding.
-    "99-ethernet-default-dhcp".networkConfig.IPv6AcceptRA = true;
-  };
+  systemd.network.networks."40-wg0".linkConfig.RequiredForOnline = false;
 }
