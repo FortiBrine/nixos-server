@@ -29,6 +29,7 @@
         modules = [
           ./hosts/oracle-ampere/configuration.nix
           agenix.nixosModules.default
+          { services.netbird.package = netbird-nixpkgs.legacyPackages.aarch64-linux.netbird; }
         ];
       };
 

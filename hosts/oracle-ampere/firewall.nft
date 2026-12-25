@@ -1,0 +1,48 @@
+#!/usr/sbin/nft -f
+table inet guard {
+    chain input {
+        type filter hook input priority -10;
+        policy drop;
+        ct state established,related accept
+        iif lo accept
+
+        iifname "wt0" tcp dport 2222 accept
+        ip protocol icmp icmp type {
+            echo-request,
+            echo-reply,
+            destination-unreachable,
+            time-exceeded
+        } accept
+        icmpv6 type {
+            echo-request,
+            echo-reply,
+            nd-neighbor-solicit,
+            nd-neighbor-advert,
+            nd-router-solicit,
+            nd-router-advert,
+            packet-too-big,
+            time-exceeded,
+            destination-unreachable
+        } accept
+#        tcp dport 2222 accept
+        udp dport 51820 accept
+    }
+
+    chain forward {
+        type filter hook forward priority -10; policy drop;
+        ct state established,related accept
+        iifname "wg0" oifname "enp0s6" accept
+        iifname "enp0s6" oifname "wg0" ct state related,established accept
+        iifname "wt0" oifname "enp0s6" ip daddr 10.0.0.4 tcp dport 2222 accept
+    }
+    chain output {
+        type filter hook output priority filter;
+    }
+}
+table inet nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        ip saddr 10.8.0.0/24 oifname "enp0s6" masquerade
+        ip6 saddr fd42:8:8::/64 oifname "enp0s6" masquerade
+    }
+}
