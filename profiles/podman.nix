@@ -2,6 +2,7 @@
   environment.systemPackages = with pkgs; [
     docker-compose
     docker-buildx
+    podman-compose
   ];
 
   virtualisation.podman = {
@@ -9,6 +10,4 @@
     dockerCompat = true;
     defaultNetwork.settings.dns_enabled = true;
   };
-  systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
-
 }
