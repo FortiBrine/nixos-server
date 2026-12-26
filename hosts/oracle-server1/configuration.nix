@@ -1,6 +1,6 @@
-{ lib, ... }: {
+{ modulesPath, ... }: {
   imports = [
-    ./disko.nix
+    (modulesPath + "/virtualisation/oci-image.nix")
     ../../users/fortibrine.nix
     ../../profiles/dhcp.nix
     ../../profiles/podman.nix
@@ -8,11 +8,10 @@
     ../../common/bundle.nix
   ];
 
-  boot.growPartition = true;
-  boot.loader.timeout = 0;
+  oci.efi = true;
+  systemd.services.fetch-ssh-keys.enable = false;
 
-  boot.kernelParams = [ "console=tty1" "console=ttyS0,115200n8" ];
-  systemd.services."serial-getty@ttyS0".enable = true;
+  boot.loader.timeout = 0;
 
   users.users.fortibrine.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBV2ailVvedVmhruVPFUCSa+ZETM4GzZJV+tVwwMpNN8 fortibrine@opensuse"
