@@ -1,7 +1,7 @@
 {
   imports = [
     ./packages.nix
-    ./zsh.nix
+    ./fish.nix
     ./ssh.nix
     ./firewall.nix
   ];

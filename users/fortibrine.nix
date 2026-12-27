@@ -3,6 +3,6 @@
     isNormalUser = true;
     linger = true;
     extraGroups = [ "wheel" ];
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
   };
 }
