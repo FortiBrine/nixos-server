@@ -2,6 +2,7 @@
   services.openssh = {
     enable = true;
     ports = [ 2222 ];
+    authorizedKeysInHomedir = false;
 
     settings = {
       AllowUsers = [ "fortibrine" ];
