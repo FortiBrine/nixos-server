@@ -4,7 +4,7 @@
     useBabelfish = true;
 
     promptInit = ''
-      source ${./fish_prompt.fish}
+      fish_config prompt choose nim
     '';
 
     interactiveShellInit = ''
