@@ -11,6 +11,11 @@
   oci.efi = true;
   systemd.services.fetch-ssh-keys.enable = false;
 
+  age.identityPaths = [
+    "/etc/age/identity"
+    "/etc/ssh/ssh_host_ed25519_key"
+  ];
+
   boot.loader.timeout = 0;
 
   users.users.fortibrine.openssh.authorizedKeys.keys = [
